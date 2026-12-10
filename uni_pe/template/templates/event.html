@@ -20,7 +20,7 @@
 {% endif %}
 {% if not event.check_year %}
 <div class="alert alert-danger" role="alert">
-   {% trans "Editing data for the year" %}<b>{{ event.start.year }}</b> {% trans "is closed. No further operations are allowed" %}
+   {% trans "Editing data for the year" %} <b>{{ event.start.year }}</b> {% trans "is closed. No further operations are allowed" %}
 </div>
 {% endif %}
 {% endblock alerts %}
