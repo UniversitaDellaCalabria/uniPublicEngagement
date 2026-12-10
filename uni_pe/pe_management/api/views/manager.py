@@ -9,6 +9,7 @@ from ...models import (
     PublicEngagementEventScientificArea,
     PublicEngagementEventReport
 )
+from ...utils import get_user_filter_queryset
 from ..permissions import IsManager
 from .generic import PublicEngagementEventList
 
@@ -42,7 +43,13 @@ class PublicEngagementEventStructureCounterList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventTypesList(generics.ListAPIView):
@@ -70,7 +77,13 @@ class PublicEngagementEventTypesList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementMainProjectsList(generics.ListAPIView):
@@ -109,7 +122,13 @@ class PublicEngagementMainProjectsList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsRecipientsList(generics.ListAPIView):
@@ -137,7 +156,13 @@ class PublicEngagementEventsRecipientsList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsTargetsList(generics.ListAPIView):
@@ -166,7 +191,13 @@ class PublicEngagementEventsTargetsList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsMethodsOfExecutionList(generics.ListAPIView):
@@ -195,7 +226,13 @@ class PublicEngagementEventsMethodsOfExecutionList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsGeographicalDimensionList(generics.ListAPIView):
@@ -224,7 +261,13 @@ class PublicEngagementEventsGeographicalDimensionList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsOrganizingSubjectList(generics.ListAPIView):
@@ -253,7 +296,13 @@ class PublicEngagementEventsOrganizingSubjectList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsPromoChannelList(generics.ListAPIView):
@@ -281,7 +330,13 @@ class PublicEngagementEventsPromoChannelList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsPatronageRequestedList(generics.ListAPIView):
@@ -310,7 +365,13 @@ class PublicEngagementEventsPatronageRequestedList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsMonitoringDataProvidedList(generics.ListAPIView):
@@ -339,7 +400,13 @@ class PublicEngagementEventsMonitoringDataProvidedList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsImpactEvaluationList(generics.ListAPIView):
@@ -376,7 +443,13 @@ class PublicEngagementEventsImpactEvaluationList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventsScientificAreasList(generics.ListAPIView):
@@ -406,7 +479,13 @@ class PublicEngagementEventsScientificAreasList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventCollaboratorTypesList(generics.ListAPIView):
@@ -436,7 +515,13 @@ class PublicEngagementEventCollaboratorTypesList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
         
 class PublicEngagementEventInvolvedPersonnelList(generics.ListAPIView):
@@ -468,7 +553,13 @@ class PublicEngagementEventInvolvedPersonnelList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
         
 class PublicEngagementEventInvolvedStructuresList(generics.ListAPIView):
@@ -498,7 +589,13 @@ class PublicEngagementEventInvolvedStructuresList(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventAudience(generics.ListAPIView):
@@ -522,7 +619,13 @@ class PublicEngagementEventAudience(generics.ListAPIView):
         return events
 
     def get(self, request):
-        return Response(self.get_queryset(year=request.GET.get("year"), structure=request.GET.get("structure")))
+        filter_conditions = get_user_filter_queryset(user=request.user)
+        return Response(
+            self.get_queryset(
+                year=request.GET.get("year"), 
+                structure=request.GET.get("structure")
+            ).filter(filter_conditions)
+        )
 
 
 class PublicEngagementEventRerefentsList(generics.ListAPIView):
@@ -552,9 +655,10 @@ class PublicEngagementEventRerefentsList(generics.ListAPIView):
         return events
 
     def get(self, request):
+        filter_conditions = get_user_filter_queryset(user=request.user)
         return Response(
             self.get_queryset(
-                year=request.GET.get("year"),
+                year=request.GET.get("year"), 
                 structure=request.GET.get("structure")
-            )
+            ).filter(filter_conditions)
         )
