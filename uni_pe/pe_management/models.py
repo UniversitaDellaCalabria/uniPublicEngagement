@@ -16,7 +16,7 @@ from .validators import validate_poster_extension
 
 def _get_year_choices():
     current_year = datetime.now().year
-    return [(year, year) for year in range(2020, current_year + 1)]
+    return [(year, year) for year in range(2019, current_year + 1)]
 
 
 _year_choices = _get_year_choices()
