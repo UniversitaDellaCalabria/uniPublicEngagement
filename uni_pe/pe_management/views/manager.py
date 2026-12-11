@@ -244,9 +244,7 @@ def new_event_basic_info(request, structure_slug, structure=None):
         )
 
     template = "event_basic_info.html"
-    form = PublicEngagementEventOperatorForm(
-        request=request, structure_slug=structure_slug
-    )
+    form = PublicEngagementEventOperatorForm(structure_slug=structure_slug)
 
     breadcrumbs = {
         reverse("pe_management:dashboard"): _("Home"),
@@ -265,7 +263,7 @@ def new_event_basic_info(request, structure_slug, structure=None):
     # post
     if request.method == "POST":
         form = PublicEngagementEventOperatorForm(
-            request=request, structure_slug=structure_slug, data=request.POST
+            structure_slug=structure_slug, data=request.POST
         )
         if form.is_valid():
             # year = form.cleaned_data["start"].year
